@@ -1,0 +1,11 @@
+{
+  "name": "repoguard-clean-deps-baseline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Clean pinned baseline manifest for false-positive SCA testing.",
+  "dependencies": {
+    "express": "4.21.2",
+    "helmet": "8.0.0",
+    "zod": "3.24.1"
+  }
+}

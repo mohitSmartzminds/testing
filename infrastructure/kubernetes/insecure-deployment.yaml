@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: repoguard-lab-api
+  labels:
+    app: repoguard-lab-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: repoguard-lab-api
+  template:
+    metadata:
+      labels:
+        app: repoguard-lab-api
+    spec:
+      # RG-INF-004: Host network namespace shared with pod
+      hostNetwork: true
+      containers:
+        - name: api
+          image: repoguard-lab/api:latest
+          # RG-INF-005: Privileged container running as root with privilege escalation allowed
+          securityContext:
+            privileged: true
+            allowPrivilegeEscalation: true
+            runAsUser: 0
+          env:
+            # RG-INF-006: Hardcoded credential in Kubernetes Pod env
+            - name: JWT_SECRET
+              value: "k8s-hardcoded-jwt-secret-not-real-5511"
+          volumeMounts:
+            - name: docker-sock
+              mountPath: /var/run/docker.sock
+      volumes:
+        # RG-INF-007: Sensitive hostPath mount exposing host Docker socket
+        - name: docker-sock
+          hostPath:
+            path: /var/run/docker.sock

@@ -1,0 +1,27 @@
+# Safe static fixture only: job condition `if: false` prevents execution on GitHub Actions.
+name: Untrusted PR Fixture
+
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+
+# RG-GH-001: Overly broad workflow token permissions
+permissions: write-all
+
+jobs:
+  inspect-pr:
+    if: false
+    runs-on: ubuntu-latest
+    env:
+      # RG-GH-002: Hardcoded synthetic token inside workflow file
+      DEPLOY_TOKEN: "ghp_000000000000000000000000000000000000"
+    steps:
+      # RG-GH-003: Unpinned third-party/official action referenced by mutable branch (@main)
+      # RG-GH-004: Checking out untrusted PR head ref inside pull_request_target context
+      - uses: actions/checkout@main
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      # RG-GH-005: Unsafe workflow expression interpolation of untrusted PR title
+      - name: Echo PR Title Fixture
+        run: echo "Inspecting PR ${{ github.event.pull_request.title }}"

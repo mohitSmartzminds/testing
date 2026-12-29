@@ -1,0 +1,16 @@
+# RG-INF-001: Container runs as root, uses unpinned :latest tag, exposes sensitive ports, and sets 777 permissions
+FROM node:latest
+WORKDIR /app
+
+# RG-INF-002: Hardcoded secret inside Dockerfile ENV instruction (CWE-798)
+ENV DB_ADMIN_PASSWORD=Hardcoded_Docker_Pass_NotReal_99
+ENV NODE_ENV=development
+
+COPY . .
+RUN chmod -R 777 /app
+
+# RG-INF-003: Exposing SSH (22) and unauthenticated Docker daemon (2375) ports
+EXPOSE 22 2375 3000
+
+USER root
+CMD ["node", "server.js"]

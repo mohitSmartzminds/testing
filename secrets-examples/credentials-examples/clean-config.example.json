@@ -1,0 +1,10 @@
+{
+  "_comment": "Clean baseline config using environment variable placeholders only.",
+  "database": {
+    "urlEnvVar": "${DATABASE_URL}"
+  },
+  "auth": {
+    "jwtSecretEnvVar": "${JWT_SECRET}",
+    "oauthClientSecretEnvVar": "${OAUTH_CLIENT_SECRET}"
+  }
+}

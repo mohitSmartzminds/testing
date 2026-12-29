@@ -1,0 +1,16 @@
+{
+  "_comment": "Synthetic non-functional test credentials for RepoGuard secret detection.",
+  "database": {
+    "postgresUrl": "postgres://repoguard_fake_user:FakePass_9921_NotReal@db.example.invalid:5432/lab_db",
+    "mongoUri": "mongodb+srv://labadmin:SyntheticMongoSecret42@cluster0.example.invalid/app"
+  },
+  "auth": {
+    "jwtSecret": "repoguard-synthetic-jwt-signing-key-9f8e7d6c5b4a3210",
+    "oauthClientId": "repoguard-oauth-client-001",
+    "oauthClientSecret": "oauth_sec_9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d"
+  },
+  "integrations": {
+    "stripeTestKey": "sk_test_000000000000000000000000",
+    "webhookApiKey": "rg_fake_api_key_7K2mP9xQ4vW8zN3bL6cR1tY5"
+  }
+}

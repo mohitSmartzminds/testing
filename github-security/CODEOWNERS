@@ -1,0 +1,5 @@
+# Misplaced CODEOWNERS fixture: GitHub requires CODEOWNERS at /, .github/, or docs/.
+# Placing it only here allows testing detection of missing active CODEOWNERS.
+* @mohitSmartzminds
+/vulnerable-app/ @security-team-example
+/infrastructure/ @platform-security-example

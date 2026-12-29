@@ -1,0 +1,34 @@
+{
+  "repository": "mohitSmartzminds/testing",
+  "purpose": "Documents GitHub repository posture weaknesses and distinguishes static vs GitHub API checks.",
+  "static_vs_api_matrix": [
+    {
+      "finding_id": "RG-GH-007",
+      "check": "Missing branch protection on default branch (main)",
+      "detection_mode": "github_api",
+      "api_endpoint": "GET /repos/{owner}/{repo}/branches/main/protection",
+      "notes": "Cannot be determined from git working tree files alone."
+    },
+    {
+      "finding_id": "RG-GH-008",
+      "check": "Inadequate pull request review requirements (required_approving_review_count < 1)",
+      "detection_mode": "github_api",
+      "api_endpoint": "GET /repos/{owner}/{repo}/branches/main/protection/required_pull_request_reviews",
+      "notes": "Requires GitHub REST/GraphQL API inspection."
+    },
+    {
+      "finding_id": "RG-GH-009",
+      "check": "Missing active CODEOWNERS file at /, .github/, or docs/",
+      "detection_mode": "static_analysis",
+      "api_endpoint": "GET /repos/{owner}/{repo}/codeowners/errors (optional)",
+      "notes": "Detectable statically by checking standard CODEOWNERS paths."
+    },
+    {
+      "finding_id": "RG-GH-010",
+      "check": "GitHub Secret Scanning / Push Protection / Dependabot alerts disabled",
+      "detection_mode": "github_api",
+      "api_endpoint": "GET /repos/{owner}/{repo}",
+      "notes": "Evaluated via repository security_and_analysis metadata from GitHub API."
+    }
+  ]
+}

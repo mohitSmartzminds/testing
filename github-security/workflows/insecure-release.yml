@@ -1,0 +1,24 @@
+# Static workflow fixture in github-security/workflows/ (never executed).
+name: Insecure Release Fixture
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      # RG-GH-006: Unpinned third-party action referenced by mutable tag (@v1)
+      - uses: actions/checkout@v4
+      - uses: softprops/action-gh-release@v1
+        with:
+          draft: false
+          prerelease: false
+      - name: Unsafe Auto-Release Step
+        run: echo "Publishing unreviewed artifact from main"

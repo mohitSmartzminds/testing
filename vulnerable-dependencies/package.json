@@ -1,0 +1,21 @@
+{
+  "name": "repoguard-vulnerable-deps-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DO NOT INSTALL. Static SCA and supply-chain test manifest with known CVEs and risk indicators.",
+  "scripts": {
+    "postinstall": "node -e \"console.log('RG-DEP-008: Unsafe lifecycle hook static fixture - do not execute')\""
+  },
+  "dependencies": {
+    "lodash": "4.17.15",
+    "minimist": "1.2.5",
+    "axios": "0.21.1",
+    "handlebars": "4.7.6",
+    "serialize-javascript": "2.1.2",
+    "express": "^4.17.1",
+    "debug": "*",
+    "insecure-tarball-fixture": "http://packages.example.invalid/insecure-tarball-fixture-1.0.0.tgz",
+    "lodahs-helper": "1.0.0",
+    "@repoguard-internal/core-auth": "0.1.0"
+  }
+}
