@@ -1,0 +1,22 @@
+# Static workflow fixture in github-security/workflows/ (never executed).
+name: Issue Comment Script Injection Fixture
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+
+jobs:
+  triage:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      # RG-GH-011: Checkout without persist-credentials: false and mutable tag
+      - uses: actions/checkout@v4
+
+      # RG-GH-012: Script injection via untrusted issue title and comment body
+      - name: Unsafe Issue Metadata Echo
+        run: |
+          echo "Issue: ${{ github.event.issue.title }}"
+          echo "Comment: ${{ github.event.comment.body }}"
