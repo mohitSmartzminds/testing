@@ -28,4 +28,19 @@
 - **Typosquatting indicator**: `lodahs-helper` (synthetic placeholder resembling `lodash`).
 - **Dependency confusion indicator**: Unscoped/private-looking `@repoguard-internal/core-auth` without `.npmrc` registry scoping.
 - **Unsafe lifecycle script**: `postinstall` script hook in `package.json`.
-- **Transitive risk note**: Legacy `express@^4.17.1` and `requests==2.19.1` pull vulnerable transitive trees (e.g., `urllib3==1.24.1` under `requests`).
+- **Transitive risk (`package-lock.json`)**: `express@4.17.1` resolves transitive `qs@6.7.0` (`CVE-2022-24999`, prototype pollution / DoS fixed in `>= 6.7.3`).
+
+## Verified Go Advisories (`vulnerable-dependencies/go.mod`)
+
+| Module | Version | Verified Advisory / CVE | Issue Summary | Fixed Version |
+| :--- | :--- | :--- | :--- | :--- |
+| `golang.org/x/text` | `v0.3.7` | `CVE-2022-32149` | Quadratic BCP 47 Accept-Language DoS | `>= v0.3.8` |
+| `github.com/dgrijalva/jwt-go` | `v3.2.0+incompatible` | `CVE-2020-26160` | Audience claim verification bypass (archived package) | Migrate to `golang-jwt/jwt/v5` |
+
+## Verified Java Maven Advisories (`vulnerable-dependencies/pom.xml`)
+
+| Artifact | Version | Verified Advisory / CVE | Issue Summary | Fixed Version |
+| :--- | :--- | :--- | :--- | :--- |
+| `org.apache.logging.log4j:log4j-core` | `2.14.1` | `CVE-2021-44228` | Log4Shell JNDI lookup remote code execution | `>= 2.17.1` |
+| `org.springframework:spring-beans` | `5.3.17` | `CVE-2022-22965` | Spring4Shell data-binding RCE | `>= 5.3.18` |
+| `com.fasterxml.jackson.core:jackson-databind` | `2.9.8` | `CVE-2019-12384` | Polymorphic deserialization RCE | `>= 2.13.x` |

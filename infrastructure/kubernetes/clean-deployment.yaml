@@ -1,0 +1,35 @@
+# Clean baseline Kubernetes Deployment for false-positive testing
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: repoguard-clean-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: repoguard-clean-api
+  template:
+    metadata:
+      labels:
+        app: repoguard-clean-api
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: api
+          image: ghcr.io/example/repoguard-clean:1.0.0
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          env:
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: api-secrets
+                  key: jwt_secret

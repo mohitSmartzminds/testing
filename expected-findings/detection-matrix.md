@@ -6,14 +6,14 @@ This matrix summarizes all ground-truth findings in [expected-findings.json](exp
 
 | Category | Total Findings | Critical | High | Medium | Low | Primary Scanners |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| Application Security | 24 | 7 | 13 | 4 | 0 | Semgrep, CodeQL, Bandit, Gosec, Custom SAST |
-| Secrets & Credentials | 6 | 2 | 3 | 1 | 0 | Gitleaks, TruffleHog, Custom Secret Scanner |
-| Malicious & Suspicious Code | 11 | 0 | 7 | 4 | 0 | Semgrep, YARA, Bandit, ShellCheck, Custom Heuristic |
-| Dependency Vulnerabilities | 13 | 2 | 7 | 3 | 1 | OSV-Scanner, Trivy, npm audit, Custom Supply-Chain |
-| Infrastructure & Configuration | 18 | 5 | 9 | 4 | 0 | Checkov, Trivy, Hadolint, Semgrep, Bandit |
-| GitHub Repository Security | 10 | 1 | 4 | 4 | 1 | Semgrep, Actionlint, Scorecard, GitHub API Auditor |
-| Code Quality & Anti-Patterns | 7 | 0 | 2 | 4 | 1 | Semgrep, Bandit, Gosec, CodeQL |
-| **Total** | **89** | **17** | **45** | **24** | **3** | *(86 static_analysis + 3 github_api)* |
+| Application Security | 35 | 14 | 16 | 5 | 0 | Semgrep, CodeQL, Bandit, Gosec, SpotBugs, Custom SAST |
+| Secrets & Credentials | 8 | 3 | 4 | 1 | 0 | Gitleaks, TruffleHog, Custom Secret Scanner |
+| Malicious & Suspicious Code | 15 | 0 | 9 | 6 | 0 | Semgrep, YARA, Bandit, ShellCheck, Custom Heuristic |
+| Dependency Vulnerabilities | 19 | 5 | 10 | 3 | 1 | OSV-Scanner, Trivy, npm audit, govulncheck, Custom Supply-Chain |
+| Infrastructure & Configuration | 24 | 7 | 12 | 5 | 0 | Checkov, Trivy, Hadolint, Kubescape, Semgrep, Bandit |
+| GitHub Repository Security | 12 | 2 | 4 | 5 | 1 | Semgrep, Actionlint, Scorecard, GitHub API Auditor |
+| Code Quality & Anti-Patterns | 10 | 0 | 3 | 6 | 1 | Semgrep, Bandit, Gosec, SpotBugs, CodeQL |
+| **Total** | **123** | **31** | **58** | **31** | **3** | *(120 static_analysis + 3 github_api)* |
 
 *(Note: Run `python test-fixtures/validate_lab.py` or PowerShell validation to verify live counts after any edits.)*
 
@@ -28,9 +28,12 @@ RepoGuard should report **0 vulnerabilities** across the following intentionally
 | `vulnerable-app/src/clean-baseline/safeUserRepository.ts` | TypeScript | Parameterized SQL queries, strict validation, safe error handling |
 | `vulnerable-app/src/clean-baseline/safeAuthUtils.py` | Python | `secrets.token_urlsafe`, `scrypt`, `hmac.compare_digest`, `yaml.safe_load`, parameterized SQLite |
 | `vulnerable-app/src/clean-baseline/safeFileService.js` | JavaScript | Canonical `path.resolve` prefix check, `os.tmpdir()` + `fs.mkdtempSync` |
+| `vulnerable-app/src/clean-baseline/SafeOrderController.java` | Java | `PreparedStatement`, hardened `DocumentBuilderFactory`, `AES/GCM/NoPadding`, `SecureRandom` |
 | `secrets-examples/credentials-examples/clean-config.example.json` | JSON | Environment variable placeholders (`${DATABASE_URL}`, `${JWT_SECRET}`) |
 | `vulnerable-dependencies/clean-package.json` | npm Manifest | Current pinned package versions without known CVEs or unsafe hooks |
 | `infrastructure/docker/Dockerfile.clean` | Dockerfile | Pinned version tag, non-root `USER node`, minimal exposed port |
+| `infrastructure/kubernetes/clean-deployment.yaml` | Kubernetes | Non-root, `readOnlyRootFilesystem`, dropped capabilities, `secretKeyRef` |
+| `infrastructure/terraform/clean-aws.tf` | Terraform | Private S3 with public access block, SSE-KMS, rotation enabled, encrypted EBS |
 | `test-fixtures/check-env.sh` | POSIX Shell | Harmless read-only echo script |
 
 ---

@@ -25,6 +25,7 @@ def main() -> int:
     json_files = [
         ROOT / "package.json",
         ROOT / "vulnerable-dependencies" / "package.json",
+        ROOT / "vulnerable-dependencies" / "package-lock.json",
         ROOT / "vulnerable-dependencies" / "clean-package.json",
         ROOT / "secrets-examples" / "config" / "app.config.json",
         ROOT / "secrets-examples" / "credentials-examples" / "clean-config.example.json",
@@ -41,9 +42,12 @@ def main() -> int:
         "vulnerable-app/src/clean-baseline/safeUserRepository.ts",
         "vulnerable-app/src/clean-baseline/safeAuthUtils.py",
         "vulnerable-app/src/clean-baseline/safeFileService.js",
+        "vulnerable-app/src/clean-baseline/SafeOrderController.java",
         "secrets-examples/credentials-examples/clean-config.example.json",
         "vulnerable-dependencies/clean-package.json",
         "infrastructure/docker/Dockerfile.clean",
+        "infrastructure/kubernetes/clean-deployment.yaml",
+        "infrastructure/terraform/clean-aws.tf",
         "test-fixtures/check-env.sh",
     }
 

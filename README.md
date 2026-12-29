@@ -20,30 +20,30 @@ repoguard-infected-lab/
 ├── .github/workflows/                # Safe static workflow fixture (if: false)
 ├── vulnerable-app/
 │   ├── src/
-│   │   ├── api/                      # XSS, CSRF, command injection, rate-limit, Go PRNG/XSS
-│   │   ├── authentication/           # Weak hashing, JWT fallback, insecure session cookies
+│   │   ├── api/                      # XSS, CSRF, cmd injection, Go/Java/PHP, SSTI, GraphQL, ReDoS
+│   │   ├── authentication/           # Weak hashing, JWT fallback/alg:none, session cookies
 │   │   ├── authorization/            # IDOR, missing authz middleware, race condition
-│   │   ├── clean-baseline/           # Clean TS, Python, and JS files (false-positive checks)
+│   │   ├── clean-baseline/           # Clean TS, Python, JS, and Java files (false-positive checks)
 │   │   ├── database/                 # SQL injection (TS & Python), stack trace exposure
 │   │   ├── file-handling/            # Path traversal, unsafe upload, XXE, deserialization
 │   │   └── network/                  # SSRF, open redirect, insecure CORS, TLS bypass
 │   └── tests/                        # Non-executed contract fixtures
 ├── secrets-examples/
 │   ├── config/                       # Fake DB strings, OAuth/JWT keys, INI credentials
-│   ├── environment/                  # Synthetic .env secrets (AWS, GitHub, Stripe, Slack)
-│   └── credentials-examples/         # Synthetic PEM fixture, comment secrets, clean config
+│   ├── environment/                  # Synthetic .env secrets (AWS, GitHub, GitLab, Redis)
+│   └── credentials-examples/         # Synthetic PEM, cloud/CI YAML, comment secrets, clean config
 ├── suspicious-code/
-│   ├── javascript/                   # Obfuscation, eval, mock postinstall & child_process
-│   ├── python/                       # Base64+exec fixture, mock env/network telemetry
+│   ├── javascript/                   # Obfuscation, eval, mock postinstall, child_process, timers
+│   ├── python/                       # Base64+exec, ROT13, guarded shell=True, mock telemetry
 │   └── shell/                        # Safe-guarded shell & PowerShell static indicators
-├── vulnerable-dependencies/          # Outdated/vulnerable npm & PyPI manifests + clean baseline
+├── vulnerable-dependencies/          # npm (+lockfile), PyPI, Go (go.mod), Maven (pom.xml) + clean
 ├── infrastructure/
-│   ├── docker/                       # Vulnerable root Dockerfile & clean non-root baseline
-│   ├── kubernetes/                   # Privileged pod & hostPath fixture
+│   ├── docker/                       # Vulnerable/clean Dockerfiles & insecure Compose
+│   ├── kubernetes/                   # Privileged pod, RBAC wildcard, clean pod baseline
 │   ├── nginx/                        # Missing security headers, weak TLS, autoindex
-│   └── terraform/                    # Public S3, wildcard IAM, open SSH, hardcoded creds
+│   └── terraform/                    # Public S3, wildcard IAM, KMS/EBS/CloudTrail & clean baseline
 ├── github-security/
-│   ├── workflows/                    # Unsafe release workflow fixture
+│   ├── workflows/                    # Unsafe release & issue script-injection workflows
 │   ├── CODEOWNERS                    # Misplaced CODEOWNERS fixture
 │   └── configuration-examples/       # GitHub API vs static audit checklist
 ├── security-misconfigurations/       # Debug mode, Helmet disabled, weak permissions

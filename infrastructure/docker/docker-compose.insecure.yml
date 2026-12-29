@@ -1,0 +1,18 @@
+version: "3.8"
+services:
+  api:
+    image: node:latest
+    # RG-INF-015: Privileged container with host networking and Docker socket mount in Compose
+    privileged: true
+    network_mode: host
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - DB_PASSWORD=ComposeDbPass_NotReal_4422
+
+  db:
+    image: postgres:14
+    ports:
+      - "0.0.0.0:5432:5432"
+    environment:
+      - POSTGRES_PASSWORD=ComposePostgres_NotReal_8811
