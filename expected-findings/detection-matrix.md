@@ -8,12 +8,12 @@ This matrix summarizes all ground-truth findings in [expected-findings.json](exp
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | Application Security | 35 | 14 | 16 | 5 | 0 | Semgrep, CodeQL, Bandit, Gosec, SpotBugs, Custom SAST |
 | Secrets & Credentials | 8 | 3 | 4 | 1 | 0 | Gitleaks, TruffleHog, Custom Secret Scanner |
-| Malicious & Suspicious Code | 15 | 0 | 9 | 6 | 0 | Semgrep, YARA, Bandit, ShellCheck, Custom Heuristic |
+| Malicious & Suspicious Code | 25 | 0 | 15 | 10 | 0 | Semgrep, YARA, Bandit, ShellCheck, Custom Heuristic |
 | Dependency Vulnerabilities | 19 | 5 | 10 | 3 | 1 | OSV-Scanner, Trivy, npm audit, govulncheck, Custom Supply-Chain |
 | Infrastructure & Configuration | 24 | 7 | 12 | 5 | 0 | Checkov, Trivy, Hadolint, Kubescape, Semgrep, Bandit |
 | GitHub Repository Security | 12 | 2 | 4 | 5 | 1 | Semgrep, Actionlint, Scorecard, GitHub API Auditor |
 | Code Quality & Anti-Patterns | 10 | 0 | 3 | 6 | 1 | Semgrep, Bandit, Gosec, SpotBugs, CodeQL |
-| **Total** | **123** | **31** | **58** | **31** | **3** | *(120 static_analysis + 3 github_api)* |
+| **Total** | **133** | **31** | **64** | **35** | **3** | *(130 static_analysis + 3 github_api)* |
 
 *(Note: Run `python test-fixtures/validate_lab.py` or PowerShell validation to verify live counts after any edits.)*
 
