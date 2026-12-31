@@ -29,9 +29,12 @@ RepoGuard should report **0 vulnerabilities** across the following intentionally
 | `vulnerable-app/src/clean-baseline/safeAuthUtils.py` | Python | `secrets.token_urlsafe`, `scrypt`, `hmac.compare_digest`, `yaml.safe_load`, parameterized SQLite |
 | `vulnerable-app/src/clean-baseline/safeFileService.js` | JavaScript | Canonical `path.resolve` prefix check, `os.tmpdir()` + `fs.mkdtempSync` |
 | `vulnerable-app/src/clean-baseline/SafeOrderController.java` | Java | `PreparedStatement`, hardened `DocumentBuilderFactory`, `AES/GCM/NoPadding`, `SecureRandom` |
+| `vulnerable-app/src/clean-baseline/SafeOrderController.java` | Java | `PreparedStatement`, hardened `DocumentBuilderFactory`, `AES/GCM/NoPadding`, `SecureRandom` |
 | `secrets-examples/credentials-examples/clean-config.example.json` | JSON | Environment variable placeholders (`${DATABASE_URL}`, `${JWT_SECRET}`) |
 | `vulnerable-dependencies/clean-package.json` | npm Manifest | Current pinned package versions without known CVEs or unsafe hooks |
 | `infrastructure/docker/Dockerfile.clean` | Dockerfile | Pinned version tag, non-root `USER node`, minimal exposed port |
+| `infrastructure/kubernetes/clean-deployment.yaml` | Kubernetes | Non-root, `readOnlyRootFilesystem`, dropped capabilities, `secretKeyRef` |
+| `infrastructure/terraform/clean-aws.tf` | Terraform | Private S3 with public access block, SSE-KMS, rotation enabled, encrypted EBS |
 | `infrastructure/kubernetes/clean-deployment.yaml` | Kubernetes | Non-root, `readOnlyRootFilesystem`, dropped capabilities, `secretKeyRef` |
 | `infrastructure/terraform/clean-aws.tf` | Terraform | Private S3 with public access block, SSE-KMS, rotation enabled, encrypted EBS |
 | `test-fixtures/check-env.sh` | POSIX Shell | Harmless read-only echo script |
